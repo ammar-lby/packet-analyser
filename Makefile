@@ -12,6 +12,7 @@ build/%.o: src/%.cpp $(wildcard src/*.hpp)
 
 test: build/analyser
 	bash tests/run.sh
+	python3 tests/against_tcpdump.py
 
 clean:
 	rm -rf build
