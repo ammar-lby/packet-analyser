@@ -23,3 +23,4 @@ public:
 };
 
 std::unique_ptr<Capture> open_file(const std::string &path);
+std::unique_ptr<Capture> open_live(const std::string &interface); // empty: every interface
