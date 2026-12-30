@@ -1,8 +1,49 @@
 #include "decode.hpp"
 
+#include <algorithm>
 #include <arpa/inet.h>
 
 namespace {
+
+void decode_tcp(const std::uint8_t *data, std::size_t length, Packet &packet)
+{
+    const auto *tcp = reinterpret_cast<const TcpHeader *>(data);
+
+    if (length < sizeof(TcpHeader)) {
+        packet.note = "truncated TCP header";
+        return;
+    }
+
+    const std::size_t header_length = (tcp->data_offset >> 4) * 4u;
+
+    if (header_length < sizeof(TcpHeader) || header_length > packet.payload) {
+        packet.note = "invalid TCP header";
+        return;
+    }
+    packet.tcp = tcp;
+    packet.payload -= header_length;
+}
+
+void decode_udp(const std::uint8_t *data, std::size_t length, Packet &packet)
+{
+    const auto *udp = reinterpret_cast<const UdpHeader *>(data);
+
+    if (length < sizeof(UdpHeader)) {
+        packet.note = "truncated UDP header";
+        return;
+    }
+
+    // The first fragment of a datagram has a UDP length covering the fragments to come.
+    const std::size_t udp_length = ntohs(udp->length);
+    const bool more_fragments = ntohs(packet.ip->flags_fragment) & ip_more_fragments;
+
+    if (udp_length < sizeof(UdpHeader) || (udp_length > packet.payload && !more_fragments)) {
+        packet.note = "invalid UDP header";
+        return;
+    }
+    packet.udp = udp;
+    packet.payload = udp_length - sizeof(UdpHeader);
+}
 
 void decode_ipv4(const std::uint8_t *data, std::size_t length, Packet &packet)
 {
@@ -33,6 +74,15 @@ void decode_ipv4(const std::uint8_t *data, std::size_t length, Packet &packet)
         packet.note = "IPv4 fragment";
         return;
     }
+
+    // Short frames are padded to 60 bytes, so trust the IP length over the frame length.
+    length = std::min(length, total_length) - header_length;
+    data += header_length;
+
+    if (ip->protocol == protocol_tcp)
+        decode_tcp(data, length, packet);
+    else if (ip->protocol == protocol_udp)
+        decode_udp(data, length, packet);
 }
 
 } // namespace

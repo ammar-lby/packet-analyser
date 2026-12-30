@@ -9,6 +9,8 @@
 struct Packet {
     const EthernetHeader *eth = nullptr;
     const Ipv4Header *ip = nullptr;
+    const TcpHeader *tcp = nullptr;
+    const UdpHeader *udp = nullptr;
     std::size_t payload = 0;    // data bytes after the last header
     const char *note = nullptr; // why decoding stopped early
 };
