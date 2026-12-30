@@ -1,0 +1,106 @@
+#1  22:00:44.011795  42 bytes
+  Ethernet  02:00:00:00:00:01 -> ff:ff:ff:ff:ff:ff  type 0x0806
+
+#2  22:00:44.011810  42 bytes
+  Ethernet  02:00:00:00:00:02 -> 02:00:00:00:00:01  type 0x0806
+
+#3  22:00:44.011812  74 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 60
+  TCP       44432 -> 8080  [SYN]  seq 3693601273  ack 0  win 64240  payload 0
+
+#4  22:00:44.011832  74 bytes
+  Ethernet  02:00:00:00:00:02 -> 02:00:00:00:00:01  type 0x0800
+  IPv4      10.0.0.2 -> 10.0.0.1  proto 6  ttl 64  len 60
+  TCP       8080 -> 44432  [SYN, ACK]  seq 3063209862  ack 3693601274  win 65160  payload 0
+
+#5  22:00:44.011843  66 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 52
+  TCP       44432 -> 8080  [ACK]  seq 3693601274  ack 3063209863  win 63  payload 0
+
+#6  22:00:44.011901  84 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 70
+  TCP       44432 -> 8080  [PSH, ACK]  seq 3693601274  ack 3063209863  win 63  payload 18
+
+#7  22:00:44.011908  66 bytes
+  Ethernet  02:00:00:00:00:02 -> 02:00:00:00:00:01  type 0x0800
+  IPv4      10.0.0.2 -> 10.0.0.1  proto 6  ttl 64  len 52
+  TCP       8080 -> 44432  [ACK]  seq 3063209863  ack 3693601292  win 64  payload 0
+
+#8  22:00:44.012008  110 bytes
+  Ethernet  02:00:00:00:00:02 -> 02:00:00:00:00:01  type 0x0800
+  IPv4      10.0.0.2 -> 10.0.0.1  proto 6  ttl 64  len 96
+  TCP       8080 -> 44432  [PSH, ACK]  seq 3063209863  ack 3693601292  win 64  payload 44
+
+#9  22:00:44.012028  66 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 52
+  TCP       44432 -> 8080  [ACK]  seq 3693601292  ack 3063209907  win 63  payload 0
+
+#10  22:00:44.012074  66 bytes
+  Ethernet  02:00:00:00:00:02 -> 02:00:00:00:00:01  type 0x0800
+  IPv4      10.0.0.2 -> 10.0.0.1  proto 6  ttl 64  len 52
+  TCP       8080 -> 44432  [FIN, ACK]  seq 3063209907  ack 3693601292  win 64  payload 0
+
+#11  22:00:44.012185  66 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 52
+  TCP       44432 -> 8080  [FIN, ACK]  seq 3693601292  ack 3063209908  win 63  payload 0
+
+#12  22:00:44.012205  66 bytes
+  Ethernet  02:00:00:00:00:02 -> 02:00:00:00:00:01  type 0x0800
+  IPv4      10.0.0.2 -> 10.0.0.1  proto 6  ttl 64  len 52
+  TCP       8080 -> 44432  [ACK]  seq 3063209908  ack 3693601293  win 64  payload 0
+
+#13  22:00:44.012304  54 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 17  ttl 64  len 40
+  UDP       49846 -> 9000  payload 12
+
+#14  22:00:44.012408  54 bytes
+  Ethernet  02:00:00:00:00:02 -> 02:00:00:00:00:01  type 0x0800
+  IPv4      10.0.0.2 -> 10.0.0.1  proto 17  ttl 64  len 40
+  UDP       9000 -> 49846  payload 12
+
+#15  22:00:44.012460  1514 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 17  ttl 64  len 1500
+  UDP       49846 -> 9000  payload 4000
+
+#16  22:00:44.012470  1514 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 17  ttl 64  len 1500
+  [IPv4 fragment]
+
+#17  22:00:44.012472  1082 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 17  ttl 64  len 1068
+  [IPv4 fragment]
+
+#18  22:00:44.012531  1514 bytes
+  Ethernet  02:00:00:00:00:02 -> 02:00:00:00:00:01  type 0x0800
+  IPv4      10.0.0.2 -> 10.0.0.1  proto 17  ttl 64  len 1500
+  UDP       9000 -> 49846  payload 4000
+
+#19  22:00:44.012537  1514 bytes
+  Ethernet  02:00:00:00:00:02 -> 02:00:00:00:00:01  type 0x0800
+  IPv4      10.0.0.2 -> 10.0.0.1  proto 17  ttl 64  len 1500
+  [IPv4 fragment]
+
+#20  22:00:44.012539  1082 bytes
+  Ethernet  02:00:00:00:00:02 -> 02:00:00:00:00:01  type 0x0800
+  IPv4      10.0.0.2 -> 10.0.0.1  proto 17  ttl 64  len 1068
+  [IPv4 fragment]
+
+#21  22:00:44.012673  74 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 60
+  TCP       36286 -> 9999  [SYN]  seq 996118739  ack 0  win 64240  payload 0
+
+#22  22:00:44.012710  54 bytes
+  Ethernet  02:00:00:00:00:02 -> 02:00:00:00:00:01  type 0x0800
+  IPv4      10.0.0.2 -> 10.0.0.1  proto 6  ttl 64  len 40
+  TCP       9999 -> 36286  [RST, ACK]  seq 0  ack 996118740  win 0  payload 0
+

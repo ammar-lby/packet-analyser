@@ -1,0 +1,103 @@
+#1  00:00:00.123456  54 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 40
+  TCP       1000 -> 80  [FIN, SYN, RST, PSH, ACK, URG, ECE, CWR]  seq 1  ack 2  win 512  payload 0
+
+#2  00:00:01.123456  54 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 40
+  TCP       1000 -> 80  []  seq 1  ack 2  win 512  payload 0
+
+#3  00:00:02.123456  60 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 40
+  TCP       1000 -> 80  [SYN]  seq 1  ack 2  win 512  payload 0
+
+#4  00:00:03.123456  60 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 46
+  TCP       1000 -> 80  [SYN]  seq 1  ack 2  win 512  payload 2
+
+#5  00:00:04.123456  47 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 17  ttl 64  len 33
+  UDP       1000 -> 53  payload 5
+
+#6  00:00:05.123456  42 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 1  ttl 64  len 28
+
+#7  00:00:06.123456  54 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x86dd
+
+#8  00:00:07.123456  54 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 40
+  [IPv4 fragment]
+
+#9  00:00:08.123456  0 bytes
+  [truncated Ethernet header]
+
+#10  00:00:09.123456  12 bytes
+  [truncated Ethernet header]
+
+#11  00:00:10.123456  14 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  [truncated IPv4 header]
+
+#12  00:00:11.123456  33 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  [truncated IPv4 header]
+
+#13  00:00:12.123456  54 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  [invalid IPv4 header]
+
+#14  00:00:13.123456  54 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  [invalid IPv4 header]
+
+#15  00:00:14.123456  54 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  [invalid IPv4 header]
+
+#16  00:00:15.123456  34 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 60
+  [truncated IPv4 options]
+
+#17  00:00:16.123456  53 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 39
+  [truncated TCP header]
+
+#18  00:00:17.123456  54 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 30
+  [truncated TCP header]
+
+#19  00:00:18.123456  54 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 40
+  [invalid TCP header]
+
+#20  00:00:19.123456  54 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 6  ttl 64  len 40
+  [invalid TCP header]
+
+#21  00:00:20.123456  41 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 17  ttl 64  len 27
+  [truncated UDP header]
+
+#22  00:00:21.123456  42 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 17  ttl 64  len 28
+  [invalid UDP header]
+
+#23  00:00:22.123456  42 bytes
+  Ethernet  02:00:00:00:00:01 -> 02:00:00:00:00:02  type 0x0800
+  IPv4      10.0.0.1 -> 10.0.0.2  proto 17  ttl 64  len 28
+  [invalid UDP header]
+

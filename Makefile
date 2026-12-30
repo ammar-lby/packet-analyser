@@ -10,7 +10,10 @@ build/%.o: src/%.cpp $(wildcard src/*.hpp)
 	@mkdir -p build
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+test: build/analyser
+	bash tests/run.sh
+
 clean:
 	rm -rf build
 
-.PHONY: all clean
+.PHONY: test clean
